@@ -17,7 +17,7 @@ class TeamSeason:
         self.wins = int(wins)
         self.losses = int(losses)
         self.overtime_losses = overtime_losses
-        self.win_percentage = win_percentage
+        self.win_percentage = float(win_percentage)
         self.goals_for = int(goals_for)
         self.goals_against = int(goals_against)
 
