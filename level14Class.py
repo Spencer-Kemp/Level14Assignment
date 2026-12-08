@@ -14,9 +14,32 @@ class TeamSeason:
     ):
         self.team_name = team_name
         self.year = year
-        self.wins = wins
-        self.losses = losses
+        self.wins = int(wins)
+        self.losses = int(losses)
         self.overtime_losses = overtime_losses
         self.win_percentage = win_percentage
-        self.goals_for = goals_for
-        self.goals_against = goals_against
+        self.goals_for = int(goals_for)
+        self.goals_against = int(goals_against)
+
+    def goal_differential(self):
+        return self.goals_for - self.goals_against
+
+    def winning_record(self):
+        if self.wins > self.losses:
+            return True
+        else:
+            return False
+        
+    def make_dictionary(self):
+        return {
+           "Team Name" : self.team_name,
+           "Year" : self.year,
+           "Wins" : self.wins,
+           "Losses" : self.losses,
+           "Overtime Losses" : self.overtime_losses,
+           "Win Percentage" : self.win_percentage,
+           "Goals For" : self.goals_for,
+           "Goals Against" : self.goals_against,
+           "Goal Differential" : self.goal_differential(),
+           "Winning Record" : self.winning_record()
+        }
